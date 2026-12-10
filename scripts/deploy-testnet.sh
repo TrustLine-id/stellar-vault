@@ -21,7 +21,7 @@
 # Writes:
 #   scripts/last-deploy.env  (gitignored) — contract ids + WASM hashes from this run
 #
-# Build uses crates.io trustline-sdk 0.2.0 unless you manually copy
+# Build uses crates.io trustline-sdk 0.3.0 unless you manually copy
 # .cargo/config.toml.example → .cargo/config.toml (local path override).
 # For a hash that matches wasm-hashes.txt, use the pins in versions.env and no config.toml.
 set -euo pipefail
@@ -48,7 +48,7 @@ echo "Pinned tools: Rust $RUST_VERSION, Stellar CLI $STELLAR_CLI_VERSION"
 if [[ -f "$ROOT/.cargo/config.toml" ]]; then
   echo "SDK: local path override (.cargo/config.toml) — WASM may not match wasm-hashes.txt"
 else
-  echo "SDK: trustline-sdk 0.2.0 from crates.io"
+  echo "SDK: trustline-sdk 0.3.0 from crates.io"
 fi
 CLI_VER="$(stellar --version 2>/dev/null | head -n1 || true)"
 if [[ "$CLI_VER" != *"$STELLAR_CLI_VERSION"* ]]; then

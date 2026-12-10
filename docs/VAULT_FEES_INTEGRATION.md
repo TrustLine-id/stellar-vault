@@ -11,7 +11,7 @@ Three fees:
 Spec / formulas: [VAULT_FEES_SPEC.md](VAULT_FEES_SPEC.md), [VAULT_FEES_FORMULAS.md](VAULT_FEES_FORMULAS.md).
 
 The vault implements its share token, SEP-56 operations and fee hooks directly. Its only
-OpenZeppelin dependency is `stellar-contract-utils::mul_div_with_rounding` (rev `a5bd8cb`) for
+OpenZeppelin dependency is `stellar-contract-utils::mul_div_with_rounding` (0.8.0) for
 overflow-safe fixed-point arithmetic. The contracts have not been externally audited.
 
 ## How this vault wires it

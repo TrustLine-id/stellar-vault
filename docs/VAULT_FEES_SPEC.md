@@ -13,12 +13,12 @@ The reference implementation in this repo is the inlined module
 [`contracts/trustline-vault/src/fees.rs`](../contracts/trustline-vault/src/fees.rs)
 (integration notes: [VAULT_FEES_INTEGRATION.md](VAULT_FEES_INTEGRATION.md)).
 The vault implements its share token, SEP-56 operations and fee hooks directly. It imports only
-OpenZeppelin's `mul_div_with_rounding` utility at `a5bd8cb`; it does not use OpenZeppelin's vault
+OpenZeppelin's `mul_div_with_rounding` utility (`stellar-contract-utils` 0.8.0); it does not use OpenZeppelin's vault
 or token implementation. The contracts have not been externally audited.
 
 **Where each part comes from:**
 
-- **Math:** OpenZeppelin `stellar-contract-utils` at `a5bd8cb`, used only for 256-bit
+- **Math:** OpenZeppelin `stellar-contract-utils` 0.8.0, used only for 256-bit
   multiplication and division.
 - **Std:** standard vault management-fee math (yearly rate, fee shares, previews after accrual).
 - **Ours:** designed for this vault.
