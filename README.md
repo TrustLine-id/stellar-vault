@@ -111,7 +111,7 @@ wasm-hashes.txt      # expected sha256 of release WASM artifacts
 - [Rust](https://www.rust-lang.org/) **1.98.0** with target `wasm32v1-none` ([`rust-toolchain.toml`](rust-toolchain.toml) installs it via rustup)
 - [Stellar CLI](https://developers.stellar.org/docs/tools/cli) **27.1.0** (same pin as [`versions.env`](versions.env) and CI)
 - A [TrustlineOracleVE](https://github.com/TrustLine-id/stellar-validation-engine) WASM hash from published [`deployments.json`](https://github.com/TrustLine-id/stellar-validation-engine/blob/master/deployments.json) (`VE_WASM_HASH`)
-- [`trustline-sdk`](https://crates.io/crates/trustline-sdk) `0.2.0` (pulled from crates.io by default; locked in `Cargo.lock`)
+- [`trustline-sdk`](https://crates.io/crates/trustline-sdk) `0.3.0` (pulled from crates.io by default; locked in `Cargo.lock`)
 
 Optional local SDK override for development: copy
 [`.cargo/config.toml.example`](.cargo/config.toml.example) to `.cargo/config.toml` (gitignored).
