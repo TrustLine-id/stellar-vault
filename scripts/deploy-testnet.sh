@@ -3,7 +3,7 @@
 #
 # Prerequisites:
 #   - Trustline core already ran (registry + VE WASM upload) via
-#     stellar-validation-engine/scripts/deploy-testnet.sh
+#     stellar-validation-engine/scripts/deploy-core.sh
 #   - Pass the uploaded WASM hash (registry is baked into that WASM)
 #
 # Flow:
