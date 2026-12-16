@@ -2,6 +2,11 @@
 # Rebuild contracts and rewrite wasm-hashes.txt with the resulting sha256 digests.
 set -euo pipefail
 
+# sha256 of a file: sha256sum (Linux), or shasum, which is the one macOS ships
+sha256_of() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | awk '{print $1}'
+}
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
@@ -34,7 +39,7 @@ OUT="$ROOT/wasm-hashes.txt"
 EOF
   for name in dummy_adapter.wasm mock_validation_engine.wasm trustline_vault.wasm; do
     path="$ROOT/target/wasm32v1-none/release/$name"
-    hash="$(sha256sum "$path" | awk '{print $1}')"
+    hash="$(sha256_of "$path")"
     echo "$name $hash"
   done
 } > "$OUT"
